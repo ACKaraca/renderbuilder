@@ -9,7 +9,7 @@ Domain objects: material, surface model, closure, layer stack, shadow catcher.
 
 | ID | Capability | Behavior | Tier | Phase |
 |---|---|---|---|---|
-| RB-SURF-001 | OpenPBR surface | The full OpenPBR surface parameter set (base, specular, metalness, transmission, subsurface, coat, fuzz, thin film, emission, geometry) is supported with the semantics and defaults of the specification version recorded in the document. | T1 | 4 |
+| RB-SURF-001 | OpenPBR surface | The full OpenPBR surface parameter set (base, specular, metalness, transmission, subsurface, coat, fuzz, thin film, emission, geometry) is supported with the semantics, defaults and parameter names of OpenPBR Surface 1.1.2, the recorded target ([ADR 0008](../../adr/0008-openpbr-target-version.md)). | T1 | 4 |
 | RB-SURF-002 | Base layer | Energy-preserving rough diffuse and a metallic conductor with edge tint; metalness blends between dielectric and conductor responses. | T1 | 4 |
 | RB-SURF-003 | Specular reflection | Microfacet reflection with multiple-scattering energy compensation, anisotropy with rotation, index of refraction, weight and color. | T1 | 4 |
 | RB-SURF-004 | Transmission | Rough dielectric refraction with transmission color reached at a given depth, interior scattering, dispersion from an Abbe number and a thin-walled mode for sheets. | T1 | 4 |

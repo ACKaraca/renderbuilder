@@ -12,8 +12,8 @@ unsupported. Fidelity levels follow suite ADR-0009: **view** (geometry and appea
 | Arc Scene package and live session | Read | Edit | The native contract; materials, lights and cameras are editable through looks and overrides; host semantics arrive as attributes. | RB-IO-003, RB-HOST-001 |
 | OpenUSD (`.usd`, `.usda`, `.usdc`, `.usdz`) | Read | Data | Geometry, lights, cameras, materials, render settings, variants, instancing, time samples; payloads become stand-ins. Materials become editable networks (edit) when expressed in MaterialX or UsdPreviewSurface. | RB-IO-001 |
 | OpenUSD | Write | Data | Flattened resolved render scene with RenderBuilder attributes in a documented namespace; used by render packages. | RB-IO-002, RB-SCENE-005 |
-| MaterialX (`.mtlx`) | Read and write | Edit | Node graphs, node definitions, OpenPBR and standard libraries, looks and material assignments. | RB-IO-008, RB-OVR-004 |
-| OpenPBR | Read and write (through MaterialX and OpenUSD) | Edit | Exact parameter semantics of the recorded specification version. | RB-SURF-001, RB-IO-009 |
+| MaterialX (`.mtlx`) | Read and write | Edit | Node graphs, node definitions, OpenPBR and standard libraries, looks and material assignments; the version of the `open_pbr_surface` definition follows the integrated release ([ADR 0008](../adr/0008-openpbr-target-version.md)). | RB-IO-008, RB-OVR-004 |
+| OpenPBR | Read and write (through MaterialX and OpenUSD) | Edit | Exact parameter names, semantics and defaults of OpenPBR Surface 1.1.2, the recorded target ([ADR 0008](../adr/0008-openpbr-target-version.md)). | RB-SURF-001, RB-IO-009 |
 | OSL compiled shaders (`.oso`) | Read | Edit (parameters) | Translated into the shading program within a documented subset. | RB-NODE-022, RB-EXT-006 |
 | glTF 2.0 (`.gltf`, `.glb`) | Read | View | Meshes, transforms, cameras, punctual lights, metallic-roughness materials and supported material extensions. | RB-IO-004 |
 | PLY | Read | View | Meshes, point clouds, Gaussian splat sets. | RB-IO-005, RB-GEOM-015 |
@@ -57,7 +57,8 @@ unsupported. Fidelity levels follow suite ADR-0009: **view** (geometry and appea
   `exrcheck` for images (RB-IO-014).
 - Imports are validated by reference renders on the interchange corpus; each corpus file has an
   owner, license and checksum row in its corpus repository.
-- OpenPBR conformance compares renders of the specification's reference scenes (RB-IO-009).
+- OpenPBR conformance compares renders of the reference scenes of the recorded specification
+  version (RB-IO-009, [ADR 0008](../adr/0008-openpbr-target-version.md)).
 - Cryptomatte output is checked by decoding mattes with an independent implementation.
 
 ## Loss reporting
