@@ -130,8 +130,8 @@ there.
 
 ## Performance targets
 
-Targets are acceptance budgets on the reference workstation profile defined in the test corpus;
-they are not measurements.
+Targets are acceptance budgets on the reference workstation profile defined in the
+[test corpus](../testing/corpus.md); they are not measurements.
 
 | Target | Value | Rationale |
 |---|---|---|
